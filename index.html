@@ -11,25 +11,7 @@
             padding: 0;
             font-family: Arial, sans-serif;
             background: #fafafa;
-        }
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 12px;
-            padding: 10px 5vw 30px 5vw;
-            box-sizing: border-box;
-        }
-        .gallery img {
-            width: 100%;
-            height: 180px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            object-fit: cover;
-            background: #eee;
-            transition: transform 0.2s;
-        }
-        .gallery img:hover {
-            transform: scale(1.04);
+            color: #333;
         }
         h1 {
             text-align: center;
@@ -40,39 +22,106 @@
         .welcome {
             text-align: center;
             font-size: 1.1em;
-            margin-bottom: 12px;
+            margin-bottom: 18px;
             color: #444;
             padding: 0 10vw;
+            line-height: 1.5;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+            padding: 10px 5vw 36px 5vw;
+            box-sizing: border-box;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .card img {
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #eee;
+            transition: transform 0.2s;
+        }
+        .card:hover img {
+            transform: scale(1.03);
+        }
+        .item-name {
+            font-weight: bold;
+            margin-top: 8px;
+            font-size: 1em;
+        }
+        .item-price {
+            margin-top: 4px;
+            font-size: 0.95em;
+            color: #1b5e20;
+            font-weight: bold;
         }
         @media (max-width: 600px) {
             h1 {
-                font-size: 1.3em;
+                font-size: 1.35em;
                 margin-top: 12px;
             }
             .welcome {
-                font-size: 1em;
+                font-size: 0.98em;
                 padding: 0 4vw;
             }
             .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
                 gap: 8px;
-                padding: 8px 2vw 20px 2vw;
+                padding: 8px 3vw 24px 3vw;
             }
-            .gallery img {
-                height: 110px;
+            .card img {
+                height: 125px;
             }
         }
     </style>
 </head>
 <body>
-   <!-- Add this inside your <body> tag where you want the link to appear -->
-<div class="welcome">
-    Welcome to the Market Stall Gallery! View all our photos in our
-    <a href="https://www.icloud.com/photos/#/icloudlinks/02bRItjv2Rye_J5r3-D3Dedlg/" target="_blank" rel="noopener">
-        iCloud Photo Album
-    </a>.
-    <p><strong>Payment Details:</strong></p>
-    <p>PayID: sam@nicholaslau.com or 0410756789</p>
-    <p>PayPal: money@nicholaslau.com</p>
-</div>
+    <h1>Market Stall Gallery</h1>
+
+    <div class="welcome">
+        Welcome to the Market Stall Gallery! View all our photos in below!
+        <p><strong>Payment Details:</strong></p>
+        <p>PayID: sam@nicholaslau.com or 0410756789</p>
+        <p>PayPal: money@nicholaslau.com</p>
+    </div>
+
+    <div id="gallery" class="gallery"></div>
+
+    <script>
+        // Update the prices below (for example: "$15" or "$12 each").
+        // If you put images inside an "images/" folder, change "group.jpg" to "images/group.jpg".
+        const items = [
+            { name: "Group", file: "Group.jpg", price: "$00" },
+            { name: "Grinch", file: "Grinch.jpg", price: "$00" },
+            { name: "Christmas Tree", file: "Christmas-Tree.jpg", price: "$00" },
+            { name: "Snowman", file: "Snowman.jpg", price: "$00" },
+            { name: "Reindeer", file: "Reindeer.jpg", price: "$00" },
+            { name: "Chick", file: "Chick.jpg", price: "$00" },
+            { name: "Elf", file: "Elf.jpg", price: "$00" },
+            { name: "Santa", file: "Santa.jpg", price: "$00" },
+            { name: "Nutcracker", file: "Nutcracker.jpg", price: "$00" }
+        ];
+
+        const gallery = document.getElementById("gallery");
+        gallery.innerHTML = items.map(item => `
+            <div class="card">
+                <img src="${item.file}" alt="${item.name}" loading="lazy">
+                <div class="item-name">${item.name}</div>
+                <div class="item-price">${item.price}</div>
+            </div>
+        `).join("");
+    </script>
 </body>
 </html>
