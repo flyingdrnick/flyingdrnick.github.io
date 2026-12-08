@@ -102,7 +102,8 @@
     <script>
         // Update the prices below (for example: "$15" or "$12 each").
         // If you put images inside an "images/" folder, change "group.jpg" to "images/group.jpg".
-             
+        const baseUrl = "https://flyingdrnick.github.io/images/";
+        
         const items = [
             { name: "Grinch", file: "images/Grinch.JPG", price: "$00" },
             { name: "Christmas Tree", file: "images/Christmas-Tree.JPG", price: "$00" },
@@ -118,7 +119,7 @@
         const gallery = document.getElementById("gallery");
         gallery.innerHTML = items.map(item => `
             <div class="card">
-                <img src="${item.file}" alt="${item.name}" loading="lazy">
+                <img src="${baseUrl}${encodeURIComponent(item.file)}" alt="${item.name}" loading="lazy">
                 <div class="item-name">${item.name}</div>
                 <div class="item-price">${item.price}</div>
             </div>
