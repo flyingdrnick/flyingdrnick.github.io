@@ -91,7 +91,7 @@
     <h1>Market Stall Gallery</h1>
 
     <div class="welcome">
-        Welcome to the Market Stall Gallery! View all our photos in below!
+        Welcome to the Market Stall Gallery! View all our Christmas Market photos below!
         <p><strong>Payment Details:</strong></p>
         <p>PayID: sam@nicholaslau.com or 0410756789</p>
         <p>PayPal: money@nicholaslau.com</p>
@@ -100,10 +100,6 @@
     <div id="gallery" class="gallery"></div>
 
     <script>
-        // Update the prices below (for example: "$15" or "$12 each").
-        // If you put images inside an "images/" folder, change "group.jpg" to "images/group.jpg".
-        const baseUrl = "https://flyingdrnick.github.io/images/";
-        
         const items = [
             { name: "Grinch", file: "images/Grinch.JPG", price: "$00" },
             { name: "Christmas Tree", file: "images/Christmas-Tree.JPG", price: "$00" },
@@ -112,14 +108,14 @@
             { name: "Chick", file: "images/Chick.JPG", price: "$00" },
             { name: "Elf", file: "images/Elf.JPG", price: "$00" },
             { name: "Santa", file: "images/Santa.JPG", price: "$00" },
-            { name: "Nutcracker", file: "images/Nutcracker.JPG", price: "$00" }
-            { name: "Group", file: "images/Group.JPG", price: "$00" },
+            { name: "Nutcracker", file: "images/Nutcracker.JPG", price: "$00" },
+            { name: "Group", file: "images/Group.JPG", price: "$00" }
         ];
 
         const gallery = document.getElementById("gallery");
         gallery.innerHTML = items.map(item => `
             <div class="card">
-                <img src="${baseUrl}${encodeURIComponent(item.file)}" alt="${item.name}" loading="lazy">
+                <img src="${item.file}" alt="${item.name}" loading="lazy">
                 <div class="item-name">${item.name}</div>
                 <div class="item-price">${item.price}</div>
             </div>
